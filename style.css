@@ -297,7 +297,7 @@ body.native { --banner-space: 64px; }
 #titleScreen h1 { font-size: clamp(30px, 9vw, 48px); line-height: 1.25; }
 .tagline { margin: 12px 0 0; font-size: 15px; line-height: 1.7; }
 .bestLine { margin: 14px 0 6px; font-size: 16px; }
-.bestLine b { color: var(--gold); font-size: 24px; margin-left: 4px; }
+.bestLine b { color: var(--gold); font-size: 24px; margin-inline-start: 4px; }
 .menu { margin-top: 10px; }
 
 #legal {
@@ -320,9 +320,9 @@ body.native { --banner-space: 64px; }
 
 /* あそびかた */
 .howtoBox h2 { margin: 0 0 8px; color: var(--gold); font-size: 26px; }
-.rules { margin: 0; padding-left: 1.3em; text-align: left; font-size: 14px; line-height: 1.7; }
+.rules { margin: 0; padding-inline-start: 1.3em; text-align: start; font-size: 14px; line-height: 1.7; }
 .rules b { color: #ff8a80; }
-.rewindNote { font-size: 13px; opacity: 0.9; text-align: left; }
+.rewindNote { font-size: 13px; opacity: 0.9; text-align: start; }
 
 #cast {
   display: grid;
@@ -460,3 +460,20 @@ body.native { --banner-space: 64px; }
   text-decoration: none;
 }
 .storeLink:hover { background: rgba(0, 0, 0, 0.65); }
+
+/* 言語のメニュー（右上のボタンと同じ見た目） */
+select.chip {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  color: var(--paper);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  max-width: 46vw;
+}
+select.chip option { color: #000; background: #fff; }
+
+/* 文字間隔を広げるのは漢字・かな・ハングルだけ。ほかの言語では詰め、タイ語・アラビア語は空けない（字形が崩れるため） */
+h1:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) { letter-spacing: 0.03em; }
+:lang(th) h1, :lang(ar) h1, :lang(th) button.big, :lang(ar) button.big { letter-spacing: 0; }

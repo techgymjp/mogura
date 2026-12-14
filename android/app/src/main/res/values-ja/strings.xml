@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 日本語の端末ではアプリ名を日本語で表示する（ストアのアプリ名は「本能寺の変モグラ叩き」） -->
+    <string name="app_name">本能寺モグラ</string>
+    <string name="title_activity_main">本能寺モグラ</string>
+</resources>

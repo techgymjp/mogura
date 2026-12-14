@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- ホーム画面に出る短い名前（ストアのアプリ名は「本能寺の変モグラ叩き」） -->
-    <string name="app_name">本能寺モグラ</string>
-    <string name="title_activity_main">本能寺モグラ</string>
+    <!-- ホーム画面に出る短い名前。標準は英語、日本語の端末は values-ja の名前 -->
+    <string name="app_name">Honnoji</string>
+    <string name="title_activity_main">Honnoji</string>
     <string name="package_name">jp.techgym.mogura</string>
     <string name="custom_url_scheme">jp.techgym.mogura</string>
     <!-- AdMob のアプリ ID（AdMob の「本能寺の変モグラ叩き」Android） -->

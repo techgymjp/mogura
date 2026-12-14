@@ -534,7 +534,7 @@
     $('pauseMenu').hidden = !(ph === 'play' && state.paused) || adBusy;
     $('result').hidden = ph !== 'over' || adBusy;
     $('pauseBtn').hidden = !(ph === 'play' && !state.paused);
-    $('langBtn').hidden = !['title', 'howto', 'over'].includes(ph);
+    $('langSel').hidden = !['title', 'howto', 'over'].includes(ph);
     $('bgmBtn').hidden = ph === 'loading';
     // プレイ中は背景の火事の描画を軽くする（盤面に隠れてほとんど見えないため）
     if (window.Scene && Scene.setBusy) Scene.setBusy(ph === 'play' || ph === 'struck');
@@ -649,7 +649,11 @@
     if (Sound.toggleBgm() && state.phase === 'play' && !state.paused) Sound.bgmStart();
     updateBgmBtn();
   });
-  $('langBtn').addEventListener('click', () => I18N.toggle());
+  // 言語のメニュー（15 言語。それぞれの言語での名前で並べる）
+  const langSel = $('langSel');
+  for (const [code, name] of I18N.langs) langSel.add(new Option(name, code));
+  langSel.value = I18N.lang;
+  langSel.addEventListener('change', () => I18N.setLang(langSel.value));
 
   // ---------- あそびかたの人物一覧 ----------
   function buildCast() {
@@ -677,6 +681,7 @@
 
   // 言語が変わったら、文言と人物の名札を描き直す
   I18N.onChange(() => {
+    langSel.value = I18N.lang;
     buildCast();
     updateBgmBtn();
     holes.forEach((h) => {
