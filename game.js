@@ -615,14 +615,16 @@
   });
 
   // ---------- シェア ----------
-  // シェア文に付ける紹介記事の URL（アプリ・Web 版とも）
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-mogura/';
+  // シェアで共有する URL は Web 版（GitHub Pages）。アプリ・Web 版とも
+  const SHARE_URL = 'https://techgymjp.github.io/mogura/';
+  // 全言語の共有文の最後に 1 回だけ付けるハッシュタグ
+  const SHARE_TAG = '#techgym';
   $('shareBtn').addEventListener('click', async () => {
     const text = t('share.text', {
       score: state.score,
       rank: rankOf().title,
       redo: state.redoUsed ? t('share.redo', { n: state.redoUsed }) : ''
-    });
+    }) + ' ' + SHARE_TAG;
     const nativeShare = plugin('Share');
     if (nativeShare) {
       try { await nativeShare.share({ title: t('share.title'), text, url: SHARE_URL, dialogTitle: t('share.dialog') }); } catch (e) { /* キャンセル */ }
